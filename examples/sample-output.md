@@ -33,6 +33,6 @@ Android phone, Samsung Galaxy, the store website in the browser (Chrome 119)
 
 ## Notes for the triager
 
-- ⚠️ **Details the AI added that you didn't say. Verify or remove:** `119`, `chrome`
-- 🔒 Redacted before processing: email
-- 🔁 **Possible duplicates:** #12 Discount code can be applied more than once in cart (28%)
+- **Details the AI added that you didn't say. Verify or remove:** `119`, `chrome`
+- Redacted before processing: email
+- **Possible duplicates:** #12 Discount code can be applied more than once in cart (28%)
