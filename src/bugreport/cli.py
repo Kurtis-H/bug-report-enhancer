@@ -53,12 +53,12 @@ def to_markdown(r: BugReport, score: int, severity_reason: str, flagged: list[st
     notes = []
     if flagged:
         notes.append(
-            "⚠️ **Details the AI added that you didn't say. Verify or remove:** " + ", ".join(f"`{f}`" for f in flagged)
+            "**Details the AI added that you didn't say. Verify or remove:** " + ", ".join(f"`{f}`" for f in flagged)
         )
     if removed:
-        notes.append(f"🔒 Redacted before processing: {', '.join(removed)}")
+        notes.append(f"Redacted before processing: {', '.join(removed)}")
     if dupes:
-        notes.append("🔁 **Possible duplicates:** " + "; ".join(f"#{d.id} {d.title} ({d.score:.0%})" for d in dupes))
+        notes.append("**Possible duplicates:** " + "; ".join(f"#{d.id} {d.title} ({d.score:.0%})" for d in dupes))
     if notes:
         lines += ["## Notes for the triager", ""] + [f"- {n}" for n in notes] + [""]
     return "\n".join(lines)
