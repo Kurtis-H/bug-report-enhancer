@@ -27,7 +27,7 @@ jobs:
       - name: Type check (mypy)
         run: mypy --ignore-missing-imports src
       - name: Tests with coverage (fails under 80%)
-        run: pytest -q --cov=bugreport --cov-report=term-missing --cov-fail-under=80
+        run: pytest -q --cov=bugreport --cov-report=term-missing --cov-fail-under=80 --junitxml=reports/junit.xml
       - name: Dependency vulnerability audit
         run: pip-audit --skip-editable
       - name: Demo (scripted model, no GPU)
@@ -35,3 +35,9 @@ jobs:
           bugreport "the discount thing is broken on my phone" --provider fake \
             --answers examples/answers.json --issues examples/issues.json --md demo.md
           cat demo.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Report results to the quality dashboard
+        if: always()
+        uses: Kurtis-H/quality-dashboard/report@6a1ab0046ad94806e493b26bade083f79aee2797 # main
+        with:
+          results: |
+            junit Unit tests: reports/junit.xml
